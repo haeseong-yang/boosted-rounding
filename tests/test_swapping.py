@@ -1,4 +1,4 @@
-"""Tests of block scores and the practical final return rule."""
+"""Tests of block scores and the theoretical and practical return rules."""
 
 import numpy as np
 import pytest
@@ -8,6 +8,7 @@ from boosted_rounding.swapping import (
     _find_constant,
     _practical_candidates,
     action,
+    algorithm3,
     choose_pair,
     woodbury_update,
 )
@@ -66,11 +67,28 @@ def test_block_action_and_trace_scores():
 
 def test_theoretical_algorithm3_reaches_target_after_exchanges():
     """Attain the theoretical minimum eigenvalue from a singular initial sum."""
-    from boosted_rounding.swapping import algorithm3
-
     y = np.repeat(np.eye(2)[:, None, :], 600, axis=0) / np.sqrt(300)
     result = algorithm3(y, np.arange(600), 0.15)
-    assert result.reason == "target" and result.iterations > 0
+    # After 165 exchanges the exact minimum is 165/300 = 0.55.
+    assert result.reason == "target" and result.iterations == 166
+    assert np.count_nonzero(result.indices >= 600) == 166
     assert len(np.unique(result.indices)) == 600
     selection = y[result.indices].reshape(-1, 2)
-    assert np.linalg.eigvalsh(selection.T @ selection)[0] > 0.55
+    smallest = np.linalg.eigvalsh(selection.T @ selection)[0]
+    assert smallest > 0.55
+    assert result.spectral_value == pytest.approx(smallest, rel=0, abs=2e-15)
+
+
+def test_theoretical_algorithm3_roundoff_above_target_does_not_certify():
+    """A freshly computed value just above the target can still be ambiguous."""
+    factor = np.nextafter(0.25, 1.0)
+    y = np.full((2, 1, 1), factor)
+    epsilon = 0.3125
+    target = 1 - 3 * epsilon
+    assert factor**2 > target
+
+    result = algorithm3(y, np.array([0]), epsilon)
+
+    assert result.reason == "iteration_limit"
+    assert result.iterations == 4
+    assert result.spectral_value == factor**2

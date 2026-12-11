@@ -56,11 +56,14 @@ def algorithm3(y: np.ndarray, initial: np.ndarray, epsilon: float) -> SwapResult
     :return: Final indices, whitened score, and reason for stopping.
 
     Proposition 5.2 gives the target when the whitened weighted sum is the
-    identity and the cardinality threshold is met.
+    identity and the cardinality threshold is met. In floating point, a
+    target stop requires a freshly computed score above the threshold by
+    a roundoff margin. The score is recomputed from the returned set on
+    every exit.
     """
     if not 0 < epsilon <= 1 / 3:
         raise ValueError("Theorem parameter epsilon must lie in (0, 1/3]")
-    m, _, r = y.shape
+    m, d, r = y.shape
     idx = np.asarray(initial)
     if (
         not np.issubdtype(idx.dtype, np.integer)
@@ -72,22 +75,43 @@ def algorithm3(y: np.ndarray, initial: np.ndarray, epsilon: float) -> SwapResult
         raise ValueError("Initial indices must form a nonempty subset of the pool")
     mask = np.zeros(m, dtype=bool)
     mask[idx] = True
-    rows = y[mask].reshape(-1, r)
-    matrix = rows.T @ rows
-    alpha, limit = sqrt(r) / epsilon, ceil(len(idx) / epsilon)
+    k = len(idx)
+    target = 1 - 3 * float(epsilon)
+
+    def selected_sum():
+        rows = y[mask].reshape(-1, r)
+        return rows.T @ rows
+
+    def clears_target(z):
+        # The trace of the PSD sum bounds its spectral norm and scales the
+        # Gram-product error. Account for the dot-product length and the
+        # eigensolver dimension, with unit scale for roundoff in the threshold.
+        scale = max(1.0, float(z.sum()))
+        margin = 8 * np.finfo(z.dtype).eps * (k * d + r) * scale
+        return float(z[0]) - target > margin
+
+    matrix = selected_sum()
+    alpha, limit = sqrt(r) / epsilon, ceil(k / epsilon)
     for iteration in range(limit + 1):
         z, v = np.linalg.eigh(matrix)
-        if z[0] > 1 - 3 * epsilon:
-            return SwapResult(np.flatnonzero(mask), float(z[0]), iteration, "target")
+        if z[0] >= target or iteration == limit:
+            if iteration:
+                # If the check is inconclusive, continue from the rebuilt sum.
+                matrix = selected_sum()
+                z, v = np.linalg.eigh(matrix)
+            if clears_target(z):
+                return SwapResult(
+                    np.flatnonzero(mask), float(z[0]), iteration, "target"
+                )
         if iteration == limit:
             return SwapResult(
                 np.flatnonzero(mask), float(z[0]), iteration, "iteration_limit"
             )
         pair = choose_pair(y, mask, v, action(z, alpha), alpha)
         if pair is None:
-            return SwapResult(
-                np.flatnonzero(mask), float(z[0]), iteration, "no_eligible_pair"
-            )
+            z = np.linalg.eigvalsh(selected_sum())
+            reason = "target" if clears_target(z) else "no_eligible_pair"
+            return SwapResult(np.flatnonzero(mask), float(z[0]), iteration, reason)
         i, j = pair
         mask[i], mask[j] = False, True
         matrix += y[j].T @ y[j] - y[i].T @ y[i]
