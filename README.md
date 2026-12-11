@@ -57,9 +57,11 @@ See the [experiment guide](experiments/README.md) for all tables, figures and su
 
 <img src="results/figures/figure3.png" alt="Figure 3. Certified ratios of seven rounding and exchange methods for higher-rank instances." width="700">
 
-## Citation
+## Contact
 
-Jourdain Lamperski, Haeseong Yang, and Oleg A. Prokopyev. *Boosted Randomized Rounding of Weighted Sums of Positive Semidefinite Matrices*. Manuscript, 2026. [Citation metadata](CITATION.cff)
+For questions about the package, implementation,
+or reproducibility, please contact Haeseong Yang
+(hay107@pitt.edu).
 
 ## Contact
 
