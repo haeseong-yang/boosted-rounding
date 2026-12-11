@@ -63,10 +63,6 @@ For questions about the package, implementation,
 or reproducibility, please contact Haeseong Yang
 (hay107@pitt.edu).
 
-## Contact
-
-Jourdain Lamperski, University of Pittsburgh. [lamperski@pitt.edu](mailto:lamperski@pitt.edu)
-
 ## License
 
 The license is pending the authors' selection.
