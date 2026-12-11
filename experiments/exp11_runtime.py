@@ -158,7 +158,7 @@ if __name__ == "__main__":
                     rng, 5 * k, r, k
                 )
             tb, tries, J = boosted_time(A, w, k, eps, rng)
-            ok = "fails (sum p > k)" if J is None else f"{tb:6.3f}s ({tries} tries)"
+            ok = "fails (no certified draw within trial limit)" if J is None else f"{tb:6.3f}s ({tries} tries)"
             print(
                 f"  c={c:3d} {name:11s} k={k:6d} m={len(w):6d} | boosted {ok}"
                 + az_line(rng, A, w, k, eps, 600),
@@ -180,9 +180,9 @@ if __name__ == "__main__":
     print(
         "(3) practical mode, D-optimal design with certified ratios (value / relaxation bound)"
     )
-    from relax import solve_relaxation
-    from pipeline import round_all
-    from baselines import allen_zhu_swap, local_search
+    from boosted_rounding.relax import solve_relaxation
+    from boosted_rounding.pipeline import round_all
+    from boosted_rounding.baselines import allen_zhu_swap, local_search
     from exp6_scale import design_instance
 
     for m, n, k in [
