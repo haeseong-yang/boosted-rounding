@@ -1,0 +1,4 @@
+instance,criterion,k,r,ratio,nu,returned,whitened_minimum
+million-candidate design,D,1000,50,0.9999405008225958,0.2,terminal,0.9731001448153614
+million-candidate design,A,1000,50,0.9986316901572757,0.2,spectral,0.9613459447302805
+million-candidate design,E,1000,50,0.9814729794649371,1.0,spectral,0.9553860239370896

@@ -1,0 +1,346 @@
+{
+ "practical": [
+  {
+   "m": 50000,
+   "n": 50,
+   "k": 250,
+   "solver_seconds": 3.8,
+   "methods": {
+    "BF": {
+     "ratio": 0.9985,
+     "seconds": 0.03
+    },
+    "AZ(nu=1)": {
+     "ratio": 0.9989,
+     "seconds": 0.39
+    },
+    "AZ(grid)": {
+     "ratio": 0.9989,
+     "seconds": 2.99
+    },
+    "LS": {
+     "ratio": 0.9989,
+     "seconds": 0.11
+    }
+   },
+   "raw": "m=50000 n=50 k=250 | relaxation   3.8s | BF 0.9985  0.03s | AZ(nu=1) 0.9989  0.39s | AZ(grid) 0.9989  2.99s | LS 0.9989  0.11s (3 swaps)"
+  },
+  {
+   "m": 50000,
+   "n": 100,
+   "k": 500,
+   "solver_seconds": 6.3,
+   "methods": {
+    "BF": {
+     "ratio": 0.9984,
+     "seconds": 0.39
+    },
+    "AZ(nu=1)": {
+     "ratio": 0.9989,
+     "seconds": 0.66
+    },
+    "AZ(grid)": {
+     "ratio": 0.9989,
+     "seconds": 5.45
+    },
+    "LS": {
+     "ratio": 0.9989,
+     "seconds": 0.5
+    }
+   },
+   "raw": "m=50000 n=100 k=500 | relaxation   6.3s | BF 0.9984  0.39s | AZ(nu=1) 0.9989  0.66s | AZ(grid) 0.9989  5.45s | LS 0.9989  0.50s (5 swaps)"
+  },
+  {
+   "m": 50000,
+   "n": 100,
+   "k": 2000,
+   "solver_seconds": 0.5,
+   "methods": {
+    "BF": {
+     "ratio": 0.9999,
+     "seconds": 0.5
+    },
+    "AZ(nu=1)": {
+     "ratio": 0.9999,
+     "seconds": 1.03
+    },
+    "AZ(grid)": {
+     "ratio": 0.9999,
+     "seconds": 11.88
+    },
+    "LS": {
+     "ratio": 0.9999,
+     "seconds": 1.42
+    }
+   },
+   "raw": "m=50000 n=100 k=2000 | relaxation   0.5s | BF 0.9999  0.50s | AZ(nu=1) 0.9999  1.03s | AZ(grid) 0.9999 11.88s | LS 0.9999  1.42s (14 swaps)"
+  },
+  {
+   "m": 100000,
+   "n": 200,
+   "k": 1000,
+   "solver_seconds": 17.6,
+   "methods": {
+    "BF": {
+     "ratio": 0.998,
+     "seconds": 3.4
+    },
+    "AZ(nu=1)": {
+     "ratio": 0.9987,
+     "seconds": 7.73
+    },
+    "AZ(grid)": {
+     "ratio": 0.9987,
+     "seconds": 87.26
+    },
+    "LS": {
+     "ratio": 0.9987,
+     "seconds": 4.02
+    }
+   },
+   "raw": "m=100000 n=200 k=1000 | relaxation  17.6s | BF 0.9980  3.40s | AZ(nu=1) 0.9987  7.73s | AZ(grid) 0.9987 87.26s | LS 0.9987  4.02s (7 swaps)"
+  }
+ ],
+ "certified": [
+  {
+   "raw": "c=  5 uniform     k=   800 m=  4000 | boosted fails (sum p > k) | AZ[top-k]    0.04s     8 it ok | AZ[w-sample]    0.08s     7 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.04,
+     "iterations": 8,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.08,
+     "iterations": 7,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c=  5 rare        k=   800 m=  4000 | boosted fails (sum p > k) | AZ[top-k]    0.03s    10 it ok | AZ[w-sample]    0.06s     7 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.03,
+     "iterations": 10,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.06,
+     "iterations": 7,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c=  5 adversarial k=   800 m=  2560 | boosted fails (sum p > k) | AZ[top-k]    0.03s    20 it ok | AZ[w-sample]    0.00s     5 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.03,
+     "iterations": 20,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.0,
+     "iterations": 5,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 10 uniform     k=  1600 m=  8000 | boosted fails (sum p > k) | AZ[top-k]    0.02s     0 it ok | AZ[w-sample]    0.02s     0 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.02,
+     "iterations": 0,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.02,
+     "iterations": 0,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 10 rare        k=  1600 m=  8000 | boosted fails (sum p > k) | AZ[top-k]    0.08s    10 it ok | AZ[w-sample]    0.02s     4 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.08,
+     "iterations": 10,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.02,
+     "iterations": 4,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 10 adversarial k=  1600 m=  4160 | boosted fails (sum p > k) | AZ[top-k]    0.07s    20 it ok | AZ[w-sample]    0.01s     4 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.07,
+     "iterations": 20,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.01,
+     "iterations": 4,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 20 uniform     k=  3200 m= 16000 | boosted  0.060s (1 tries) | AZ[top-k]    0.03s     0 it ok | AZ[w-sample]    0.03s     0 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.03,
+     "iterations": 0,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.03,
+     "iterations": 0,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 20 rare        k=  3200 m= 16000 | boosted  0.026s (1 tries) | AZ[top-k]    0.17s    10 it ok | AZ[w-sample]    0.09s     7 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.17,
+     "iterations": 10,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.09,
+     "iterations": 7,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 20 adversarial k=  3200 m=  7360 | boosted  0.008s (1 tries) | AZ[top-k]    0.08s    20 it ok | AZ[w-sample]    0.01s     2 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.08,
+     "iterations": 20,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.01,
+     "iterations": 2,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 45 uniform     k=  7200 m= 36000 | boosted  0.138s (1 tries) | AZ[top-k]    0.10s     0 it ok | AZ[w-sample]    0.04s     0 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.1,
+     "iterations": 0,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.04,
+     "iterations": 0,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 45 rare        k=  7200 m= 36000 | boosted  0.089s (1 tries) | AZ[top-k]    0.27s    10 it ok | AZ[w-sample]    0.21s     5 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.27,
+     "iterations": 10,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.21,
+     "iterations": 5,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "c= 45 adversarial k=  7200 m= 15360 | boosted  0.057s (1 tries) | AZ[top-k]    0.24s    20 it ok | AZ[w-sample]    0.11s     6 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 0.24,
+     "iterations": 20,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.11,
+     "iterations": 6,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "r= 25 m= 10000 k=  5180 | boosted  0.038s (1 tries) | AZ[top-k]    2.53s   689 it ok | AZ[w-sample]    0.01s     0 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 2.53,
+     "iterations": 689,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.01,
+     "iterations": 0,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "r= 50 m= 20000 k= 10180 | boosted  0.047s (1 tries) | AZ[top-k]   24.04s  1354 it ok | AZ[w-sample]    0.07s     0 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 24.04,
+     "iterations": 1354,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.07,
+     "iterations": 0,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "r= 50 m= 40000 k= 20360 | boosted  0.110s (1 tries) | AZ[top-k]  116.84s  2707 it ok | AZ[w-sample]    0.17s     0 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 116.84,
+     "iterations": 2707,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.17,
+     "iterations": 0,
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "raw": "r=100 m= 40000 k= 20180 | boosted  0.497s (1 tries) | AZ[top-k]  390.89s  2780 it ok | AZ[w-sample]    0.36s     0 it ok",
+   "swapping": {
+    "top-k": {
+     "seconds": 390.89,
+     "iterations": 2780,
+     "outcome": "ok"
+    },
+    "w-sample": {
+     "seconds": 0.36,
+     "iterations": 0,
+     "outcome": "ok"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript."
+title: "Boosted Randomized Rounding of Weighted Sums of Positive Semidefinite Matrices"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Lamperski
+    given-names: Jourdain
+  - family-names: Yang
+    given-names: Haeseong
+  - family-names: Prokopyev
+    given-names: Oleg A.
+
+
+preferred-citation:
+  type: unpublished
+  title: "Boosted Randomized Rounding of Weighted Sums of Positive Semidefinite Matrices"
+  year: 2026
+  authors:
+    - family-names: Lamperski
+      given-names: Jourdain
+    - family-names: Yang
+      given-names: Haeseong
+    - family-names: Prokopyev
+      given-names: Oleg A.

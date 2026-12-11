@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boosted-rounding"
+version = "0.1.0"
+description = "Boosted randomized rounding of weighted sums of positive semidefinite matrices"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+authors = [
+  {name = "Jourdain Lamperski", email = "lamperski@pitt.edu"},
+  {name = "Haeseong Yang", email = "hay107@pitt.edu"},
+  {name = "Oleg A. Prokopyev", email = "oleg.prokopyev@business.uzh.ch"},
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+experiments = ["scipy>=1.11", "matplotlib>=3.7", "networkx>=3.2", "pandas>=2.0"]
+dev = ["pytest>=7", "build>=1", "twine>=5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

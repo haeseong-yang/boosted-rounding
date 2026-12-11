@@ -1,0 +1,58 @@
+{
+ "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+ "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "cpu_max": "200000 100000",
+ "memory_max": "8589934592",
+ "threads": {
+  "OPENBLAS_NUM_THREADS": 1,
+  "OMP_NUM_THREADS": 1,
+  "MKL_NUM_THREADS": 1
+ },
+ "packages": {
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "matplotlib": "3.10.8",
+  "networkx": "3.6.1"
+ },
+ "seeds": {
+  "figure1": 1,
+  "table2": 8,
+  "table3": 4,
+  "table4": 5,
+  "table5": 6,
+  "table6": 7,
+  "table7": [
+   10,
+   11
+  ],
+  "figure2_instances": [
+   6,
+   9
+  ],
+  "figure3_instances": [
+   13,
+   0
+  ],
+  "figure_rounding": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "processed_data": {
+  "regensburg.npy": "9df04fcdf9112da0ca7c8b5222db8897bf763cd8c13bf0625f9984bc782d9f37",
+  "mnist_pca10.npz": "9ba6cb73be9fa07b3774aec62692c03a00d61ee686ed7f3a72b00af72e7ade62",
+  "housing.npy": "3db996a4eb1252743799f4847a0a0ca7f6d8a16b19d61f4bbc861559f4e70288",
+  "karate_edges.npy": "3fcb35a5e071302c7120f4e4dfd85a918d3ae02679c8e2bb689d7202ed1931c7",
+  "dolphins_edges.npy": "fa2a8468e586b50882dafa021e1f31c18776defdf4cc3b46f5d1395aeb7b6569"
+ }
+}

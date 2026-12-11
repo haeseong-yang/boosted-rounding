@@ -1,0 +1,15 @@
+epsilon,method,budget,trials
+0.4,boosted,1750,4000
+0.4,capped,11050,4000
+0.3,boosted,3330,4000
+0.3,capped,25930,4000
+0.2,boosted,7930,4000
+0.2,capped,88330,4000
+0.15,boosted,14570,4000
+0.15,capped,209930,4000
+0.1,boosted,33930,4000
+0.1,capped,706570,4000
+0.07,boosted,69130,4000
+0.07,capped,2048010,4000
+0.05,boosted,138250,4000
+0.05,capped,5652490,4000
